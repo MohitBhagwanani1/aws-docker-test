@@ -222,3 +222,18 @@ terraform apply
 ```
 
 ---
+
+## Cleanup Confirmation
+
+All AWS resources have been torn down after the assessment:
+
+- [x] Auto Scaling Group (`devops-asg`) deleted
+- [x] Launch Template (`devops-lt`) deleted
+- [x] Scaling Policy and CloudWatch alarms deleted
+- [x] ALB (`devops-alb`) deleted
+- [x] Target Groups (`tg-service1`, `tg-service2`) deleted
+- [x] EC2 Instances terminated
+- [x] ECR repositories deleted (`--force`)
+- [x] Security Groups (`ec2-sg`, `alb-sg`) removed
+- [x] IAM Role (`EC2-ECR-ReadOnly`) and Instance Profile deleted
+- [x] Key Pair (`devops-key`) deleted
