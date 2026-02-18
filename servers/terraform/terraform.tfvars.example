@@ -1,0 +1,12 @@
+# Usage: terraform apply -var-file="terraform.tfvars"
+
+aws_region     = "us-east-1"
+aws_account_id = "123456789012"          # ← Replace with your account ID
+vpc_id         = "vpc-0abc123def456789"  # ← Replace (find in VPC Console)
+subnet_ids     = [                        # ← Replace (need at least 2 in different AZs)
+  "subnet-0aaa111bbb222ccc3",
+  "subnet-0ddd444eee555fff6"
+]
+my_ip          = "1.2.3.4/32"            # ← Replace (run: curl ifconfig.me)
+key_pair_name  = "devops-key"
+ami_id         = "ami-0f9de6e2d2f067fca" # ← Ubuntu 24.04 LTS in us-east-1 (verify!)

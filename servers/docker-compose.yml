@@ -1,20 +1,32 @@
-version: '3.8'
+version: "3.8"
 
 services:
   service1:
-    build:
-      context: ./service1
-      dockerfile: Dockerfile
+    image: ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/service1:latest
+    container_name: service1
     ports:
       - "5000:5000"
     environment:
       - FLASK_ENV=production
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
   service2:
-    build:
-      context: ./service2
-      dockerfile: Dockerfile
+    image: ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/service2:latest
+    container_name: service2
     ports:
       - "5001:5001"
     environment:
       - FLASK_ENV=production
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5001/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
